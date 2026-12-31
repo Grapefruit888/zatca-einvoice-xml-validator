@@ -1,5 +1,7 @@
 # ZATCA Phase 2 E-Invoice XML Validator — Saudi Fatoora UBL Checker
 
+**[Run on Apify](https://apify.com/marwan2342354/zatca-einvoice-xml-validator)**
+
 **مدقق فواتير زاتكا الإلكترونية (المرحلة الثانية) — Validate Saudi Fatoora Phase 2 invoice XML before you submit it.**
 
 Validate one or more Saudi ZATCA (Fatoora) Phase 2 e-invoices offline. Paste UBL 2.1 XML, send Base64, or point at a URL, and get a clear per-invoice report: valid/invalid, invoice type, standard vs simplified subtype, rule IDs, XPath locations, extracted fields, recomputed totals, QR cross-checks and the invoice hash.
