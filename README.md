@@ -82,7 +82,7 @@ Invalid invoices return `valid: false` with `errors[]` items `{ rule, message, l
 
 ## Pricing
 
-Suggested pay-per-event pricing, similar to the sibling ZATCA QR Actor: **$0.001 per Actor start + $0.004 per invoice validated**. For example, 1,000 invoices in one run would cost about **$4.00 + starts**. This is a suggestion only; set the live price in Apify Console. Batching many invoices into one run avoids repeated start fees.
+Pay-per-event pricing, similar to the sibling ZATCA QR Actor: **$0.004 per invoice validated + $0.001 per Actor start**. Apify platform usage is included in the price. For example, 1,000 invoices in one run would cost **$4.001**. Batching many invoices into one run avoids repeated start fees.
 
 ## Limitations
 
