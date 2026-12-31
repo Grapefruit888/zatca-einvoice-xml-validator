@@ -23,9 +23,26 @@ jobs:
           npm install
           npm test
 
+  check-token:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - name: Check if APIFY_TOKEN secret is set
+        id: check
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -n "$APIFY_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "APIFY_TOKEN secret is not set; skipping the Apify deploy job."
+          fi
+
   deploy:
-    needs: test
-    if: ${{ secrets.APIFY_TOKEN != '' }}
+    needs: [test, check-token]
+    if: needs.check-token.outputs.ready == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
