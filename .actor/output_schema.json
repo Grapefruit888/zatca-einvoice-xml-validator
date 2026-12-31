@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ZATCA Phase 2 E-Invoice XML Validator output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Results dataset",
+      "description": "Dataset containing one validation report per invoice.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

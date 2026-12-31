@@ -1,0 +1,25 @@
+{
+  "name": "zatca-einvoice-xml-validator",
+  "version": "1.0.0",
+  "description": "Offline validator for Saudi Arabia ZATCA (Fatoora) Phase 2 UBL 2.1 e-invoice XML.",
+  "type": "module",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "npm run build && node dist/test.js",
+    "smoke": "npm run build && node dist/smoke.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8",
+    "apify": "^3.4.2",
+    "xml-crypto": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

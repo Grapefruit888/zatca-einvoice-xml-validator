@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "zatca-einvoice-xml-validator",
+  "title": "ZATCA Phase 2 E-Invoice XML Validator — Saudi Fatoora UBL Checker",
+  "description": "Validate Saudi ZATCA Phase 2 e-invoice XML before Fatoora submission. Checks UBL 2.1 structure, BR-KSA and EN16931 business rules, VAT arithmetic, QR TLV fields and the invoice hash, then returns a clear report per invoice.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-empty"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

@@ -1,0 +1,94 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Zero-based index of the input invoice."
+      },
+      "id": {
+        "type": "string",
+        "description": "Optional caller-provided invoice ID."
+      },
+      "valid": {
+        "type": "boolean",
+        "description": "True if the invoice passed all implemented error-level checks."
+      },
+      "invoiceType": {
+        "type": "string",
+        "description": "Detected document type: tax-invoice, credit-note, debit-note, or prepayment-invoice."
+      },
+      "subtype": {
+        "type": "string",
+        "description": "KSA-2 subtype: standard or simplified."
+      },
+      "errors": {
+        "type": "array",
+        "description": "Error-level findings. Each item has rule, message, and XPath/field location."
+      },
+      "warnings": {
+        "type": "array",
+        "description": "Non-fatal findings that do not by themselves make valid=false."
+      },
+      "extracted": {
+        "type": "object",
+        "description": "Key fields extracted from the invoice XML (number, UUID, dates, seller, buyer, ICV, PIH)."
+      },
+      "totals": {
+        "type": "object",
+        "description": "Declared and recomputed invoice totals."
+      },
+      "qr": {
+        "type": "object",
+        "description": "QR presence, decoded TLV fields, and cross-check results against the XML."
+      },
+      "hash": {
+        "type": "object",
+        "description": "Computed invoice hash and comparison with the signature DigestValue and QR Tag 6."
+      },
+      "source": {
+        "type": "string",
+        "description": "How the invoice was supplied: xml, base64, or url."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Validation Results",
+      "transformation": {
+        "fields": ["index", "id", "valid", "invoiceType", "subtype", "errors", "warnings"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#", "format": "number" },
+          "id": { "label": "ID", "format": "text" },
+          "valid": { "label": "Valid", "format": "boolean" },
+          "invoiceType": { "label": "Type", "format": "text" },
+          "subtype": { "label": "Subtype", "format": "text" },
+          "errors": { "label": "Errors", "format": "array" },
+          "warnings": { "label": "Warnings", "format": "array" }
+        }
+      }
+    },
+    "details": {
+      "title": "Extracted Fields & Totals",
+      "transformation": {
+        "fields": ["index", "id", "valid", "extracted", "totals", "qr", "hash"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#", "format": "number" },
+          "id": { "label": "ID", "format": "text" },
+          "valid": { "label": "Valid", "format": "boolean" },
+          "extracted": { "label": "Extracted", "format": "object" },
+          "totals": { "label": "Totals", "format": "object" },
+          "qr": { "label": "QR", "format": "object" },
+          "hash": { "label": "Hash", "format": "object" }
+        }
+      }
+    }
+  }
+}

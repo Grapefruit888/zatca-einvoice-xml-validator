@@ -1,0 +1,1 @@
+These XML files are ZATCA e-invoicing SDK sample invoices (sandbox VAT numbers such as 399999999900003). They are included only as public test fixtures for offline validation. They are not production invoices and they are not relicensed by this repository.
